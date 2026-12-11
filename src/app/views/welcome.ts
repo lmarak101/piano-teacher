@@ -1,6 +1,7 @@
 import * as C from '../../content/index.js';
 import * as E from '../../core/index.js';
 import type { Age, Reading } from '../../core/index.js';
+import { bear } from '../draw/guide.js';
 import { Input } from '../input.js';
 import { states, store } from '../state.js';
 import { clearTimers } from '../timers.js';
@@ -27,14 +28,14 @@ export function viewWelcome(): void {
     const done = C.SKILLS.filter(s => st[s.id].mastered).length;
     return '<div class="card row spread" data-a="pickprofile" data-id="' + p.id + '" style="cursor:pointer"><div><h3>' + esc(p.name) + '</h3><div class="mut small">Age ' + p.age + ' · ' + done + ' of ' + C.SKILLS.length + ' skills mastered</div></div><button>Open</button></div>';
   }).join('');
-  show('<h1>🎹 Piano Teacher</h1><p class="mut">Who is learning?</p>' + cards +
+  show('<div class="center" style="margin:10px 0 4px">' + bear(84) + '</div><h1 class="center">Piano Teacher</h1><p class="mut center">Who is learning?</p>' + cards +
     (store.profiles.length < 5 ? '<button class="ghost big" data-a="addprofile">+ Add a learner</button>' : '<p class="mut small">Family pack limit: 5 learners.</p>') +
     '<p class="center" style="margin-top:20px"><span class="chip-status" data-a="parent">Parent area</span></p>' +
     '<p class="mut small center">Prototype. Lessons are waiting for a piano teacher to review them.</p>');
 }
 
 export function viewOnboarding(): void {
-  show('<h1>Welcome! Let\'s set up a learner</h1><div class="card">' +
+  show('<div class="row" style="flex-wrap:nowrap;margin:6px 0 8px">' + bear(64) + '<h1 style="margin:0">Welcome! Let\'s set up a learner</h1></div><div class="card">' +
     '<label class="lbl">Name</label><input type="text" id="obname" maxlength="20" placeholder="First name" value="' + esc(ob.name) + '">' +
     '<label class="lbl">Age group</label>' + chips('age', [['4-7', '4 to 7'], ['8-12', '8 to 12'], ['13-17', '13 to 17'], ['adult', 'Adult']], ob.age) +
     '<label class="lbl">Reading</label>' + chips('reading', [['none', "Can't read yet"], ['some', 'Reads a little'], ['fluent', 'Reads well']], ob.reading) +

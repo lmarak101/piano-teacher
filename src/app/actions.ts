@@ -106,6 +106,7 @@ export const actions: Record<string, (d: Data) => void> = {
   rstart: () => startRhythm(),
   setupskip: () => { if (run.sess && run.cur) { run.sess.setupShown[run.cur.skill.id] = true; renderExercise(); } },
   settings: () => settingsModal(),
+  scrollto: d => { document.getElementById(d.id as string)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   setvoice: d => { me().voice = d.v === '1'; save(); settingsModal(); },
   setreading: d => { const pp = me(); pp.reading = d.v as Reading; if (d.v === 'none') pp.voice = true; save(); settingsModal(); },
   setinput: d => { me().input = d.v as 'midi' | 'screen'; save(); viewHome(); },

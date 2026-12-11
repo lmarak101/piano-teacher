@@ -1,5 +1,4 @@
 import type { Profile, Vis } from '../../core/index.js';
-import { handsHTML } from './hands.js';
 import { keyboardHTML } from './keyboard.js';
 import { staffHTML } from './staff.js';
 
@@ -16,7 +15,13 @@ export function visHTML(v: Vis | undefined, p: Profile): string {
   if (!v) return '';
   switch (v.k) {
     case 'kb': return '<div class="kbwrap">' + keyboardHTML(v.lo, v.hi, p, v) + '</div>';
-    case 'hands': return '<div class="lessonvis">' + handsHTML(v.hand, v) + '</div>';
+    case 'hands': {
+      const one = (h: 'R' | 'L'): string => {
+        const notes = h === 'R' ? [60, 62, 64, 65, 67] : [48, 50, 52, 53, 55], lo = notes[0];
+        return '<div class="kbwrap handvis">' + keyboardHTML(lo, lo + 12, p, { hand: { hand: h, fingerNotes: notes, neutral: !!v.neutral } }) + '</div>';
+      };
+      return v.hand === 'both' ? one('L') + one('R') : one(v.hand);
+    }
     case 'blocks':
       return '<div class="lessonvis">' + blocksHTML(v.pattern) +
         (v.pattern.length === 1 ? '<div class="mut">' + v.pattern[0] + (v.pattern[0] === 1 ? ' beat' : ' beats') + '</div>' : '') + '</div>';

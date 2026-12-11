@@ -1,7 +1,8 @@
 import * as C from '../../content/index.js';
 import * as E from '../../core/index.js';
 import type { Profile, Skill, SkillKind } from '../../core/index.js';
-import { guide } from "../draw/guide.js";
+import { bear, guide } from "../draw/guide.js";
+import { icon } from "../draw/icons.js";
 import { Input, connectMIDI, updateChip } from '../input.js';
 import { say } from '../speech.js';
 import { ctxOf, isKid, prof, skillTitle, states } from '../state.js';
@@ -54,26 +55,33 @@ export function viewHome(): void {
   const rec = recommend(p);
   const allDone = C.SKILLS.every(s => st[s.id].mastered);
 
-  let h = '<div class="row spread"><h1>' + (kid ? 'Hi ' : 'Hello, ') + esc(p.name) + '! 🎹</h1><button class="ghost" data-a="welcome">Switch</button></div>';
+  const hour = new Date().getHours(), hello = hour < 12 ? 'Good morning' : (hour < 18 ? 'Good afternoon' : 'Good evening');
+  const done = C.SKILLS.filter(s => st[s.id].mastered).length;
+  let h = '<header class="homehead"><span class="avatar">' + esc((p.name || '?').charAt(0).toUpperCase()) + '</span><div style="flex:1"><div class="mut small">' + hello + '</div><div class="hi">Hi, ' + esc(p.name) + '</div></div>' +
+    '<button class="ibtn" aria-label="Settings" data-a="settings">' + icon('gear') + '</button></header>';
   if (p.input === 'midi') h += '<p><span id="midichip" class="chip-status" data-a="midi"></span></p>';
   if (kid) {
     h += guide(rec === 'theory' ? "Let's LEARN! Learn something new!" : "Let's PLAY! Play the piano!");
     if (p.voice) setTimeout(() => {
       if (document.querySelector('.kindbtn')) say(rec === 'theory' ? 'Hello ' + p.name + "! Let's LEARN! Learn something new!" : 'Hello ' + p.name + "! Let's PLAY! Play the piano!");
     }, 400);
+  } else if (!allDone) {
+    h += '<section class="nextup"><div class="nu-text"><div class="eyebrow light">Next up</div><div class="nu-title">' + esc(nextTitle(p, rec)) + '</div></div><span class="nu-bear">' + bear(64) + '</span>' +
+      '<div class="bar nu-bar"><i style="width:' + Math.round(done / C.SKILLS.length * 100) + '%"></i></div>' +
+      '<button class="cont" data-a="start" data-kind="' + rec + '">Continue ' + icon('arrow', 20) + '</button></section>';
   }
 
-  const kindBtn = (kind: SkillKind, icon: string, name: string): string => {
+  const kindBtn = (kind: SkillKind, ic: string, name: string, sub: string, tint: string): string => {
     const list = C.ofKind(kind);
     const none = !E.available(list, st).length && !list.every(s => st[s.id].mastered);
-    return '<button class="kindbtn' + (rec === kind ? ' rec' : '') + '" data-a="start" data-kind="' + kind + '"' + (none ? ' disabled' : '') + '><span class="ico">' + icon + '</span><b>' + name + '</b>' + (kid ? '' : '<span>' + esc(nextTitle(p, kind)) + '</span>') + '</button>';
+    return '<button class="kindbtn' + (rec === kind ? ' rec' : '') + '" data-a="start" data-kind="' + kind + '"' + (none ? ' disabled' : '') + '><span class="ico" style="background:' + tint + '">' + ic + '</span><b>' + name + '</b>' + (kid ? '' : '<span>' + sub + '</span>') + '</button>';
   };
-  h += '<div class="twobtn">' + kindBtn('theory', kid ? '🦉' : '📖', 'Learn') + kindBtn('practical', '🎹', 'Play') + '</div>' +
-    (kid ? '<p class="center" style="font-size:30px">' + (rec === 'theory' ? '👆🦉' : '👆🎹') + '</p>'
-      : '<p class="mut small center">' + (rec === 'theory' ? 'Suggested next: Learn' : 'Suggested next: Play') + ' · Learn uses the on-screen piano. Play uses your own piano or keyboard.</p>');
+  h += '<div class="twobtn">' + kindBtn('theory', kid ? '🦉' : icon('book', 26, '#fff'), 'Learn', 'New ideas on the on-screen piano', '#4EA1FF') + kindBtn('practical', kid ? '🎹' : icon('keys', 26, '#fff'), 'Play', 'Practise on your own keyboard', '#FF9F43') + '</div>' +
+    (kid ? '<p class="center" style="font-size:30px">' + (rec === 'theory' ? '👆🦉' : '👆🎹') + '</p>' : '');
 
-  h += '<h2>My stickers</h2><div class="stickers">' + C.SKILLS.map(s =>
-    '<div class="sticker' + (st[s.id].mastered ? '' : ' off') + '" title="' + esc(s.title) + '">' + (st[s.id].mastered ? s.sticker : '❔') + '</div>').join('') + '</div>';
+  const won = C.SKILLS.filter(s => st[s.id].mastered);
+  h += '<h2 id="stickers">My stickers</h2><div class="stickers">' + won.map(s => '<div class="sticker" title="' + esc(s.title) + '">' + s.sticker + '</div>').join('') +
+    Array.from({ length: Math.max(0, 6 - won.length) }, () => '<div class="sticker off"></div>').join('') + '</div>';
 
   if (allDone) {
     h += '<div class="card premium" style="margin-top:12px"><h3>🎉 You finished Beginner!</h3><p>You can play Hot Cross Buns, Mary Had a Little Lamb and Ode to Joy, and read your first notes.</p>' +
@@ -84,7 +92,8 @@ export function viewHome(): void {
     const d = list.filter(s => st[s.id].mastered).length;
     h += '<h2>' + stage + ' <span class="mut small">' + d + ' of ' + list.length + '</span></h2>' + list.map(s => skillCard(p, s)).join('');
   });
-  h += '<div class="row" style="margin-top:14px"><button class="ghost" data-a="settings">Settings</button><button class="ghost" data-a="parent">Parent area</button></div>';
+  h += '<div class="row" style="margin:14px 0 90px"><button class="ghost" data-a="welcome">Switch learner</button><button class="ghost" data-a="parent">Parent area</button></div>';
+  h += '<nav class="tabbar"><button class="tab on" data-a="start" data-kind="theory">' + icon('book', 24) + 'Learn</button><button class="tab" data-a="start" data-kind="practical">' + icon('keys', 24) + 'Play</button><button class="tab" data-a="scrollto" data-id="stickers">' + icon('star', 24) + 'Stickers</button><button class="tab" data-a="settings">' + icon('user', 24) + 'Me</button></nav>';
   show(h);
   updateChip();
   if (p.input === 'midi' && Input.state === 'off') connectMIDI();

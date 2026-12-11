@@ -2,7 +2,8 @@ import * as E from '../../core/index.js';
 import type { Skill } from '../../core/index.js';
 import { playSpec } from '../audio.js';
 import { bindKeys } from '../draw/keyboard.js';
-import { bt, guide } from '../draw/guide.js';
+import { bear, guide } from '../draw/guide.js';
+import { icon } from '../draw/icons.js';
 import { visHTML } from '../draw/vis.js';
 import { Input } from '../input.js';
 import { praise, say } from '../speech.js';
@@ -30,11 +31,10 @@ export function renderLessonStep(): void {
   const need = st.tap ? st.tap.length : 0;
   L.met = st.tap ? st.tap.map(() => false) : [];
   const text = kid ? st.kid : st.text;
-  const h = '<div class="row spread"><button class="ghost" data-a="lessonexit">✕</button><div class="dots">' + dots + '</div><div class="row" style="gap:6px"><button class="ghost replay" data-a="hearagain">🔁</button>' + (st.play ? '<button class="ghost" data-a="lessonhear">🔊</button>' : '') + '</div></div>' +
-    '<div class="card" style="margin-top:10px">' + (kid ? '<div class="topico">' + L.skill.sticker + '</div>' : '<div class="mut small">Lesson: ' + esc(L.skill.title) + ' · step ' + (L.i + 1) + ' of ' + n + '</div><h2 style="margin-top:6px">' + esc(st.title) + '</h2>') +
-    (kid ? guide(text) : '<p class="prompt" style="font-size:18px;font-weight:600">' + esc(text) + '</p>') +
+  const h = '<header class="topbar"><button class="ibtn" aria-label="Close lesson" data-a="lessonexit">' + icon('close') + '</button><div class="dots" role="img" aria-label="Step ' + (L.i + 1) + ' of ' + n + '">' + dots + '</div><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="ibtn replay" aria-label="Hear again" data-a="hearagain">' + icon('replay') + '</button>' + (st.play ? '<button class="ibtn" aria-label="Play the sound" data-a="lessonhear">' + icon('sound') + '</button>' : '') + '</div></header>' +
+    (kid ? '<div class="card" style="margin-top:10px"><div class="topico">' + L.skill.sticker + '</div>' + guide(text) : '<div class="eyebrow" style="margin-top:14px">Lesson · ' + esc(L.skill.title) + '</div><h1 class="big-title">' + esc(st.title) + '</h1><div class="card" style="margin-top:10px"><div class="guide"><span class="mascot">' + bear(48) + '</span><div class="bubble"><p class="prompt">' + esc(text) + '</p></div></div>') +
     '<div id="vis">' + visHTML(st.vis, p) + '</div><div id="fb" class="feedback"></div></div>' +
-    '<div class="row spread"><button class="ghost" data-a="lessonback"' + (L.i === 0 ? ' disabled' : '') + '>' + bt(p, '◀', '◀ Back') + '</button><button id="lessonnext" class="' + (kid ? 'bigicon' : '') + '" data-a="lessonnext"' + (need ? ' disabled' : '') + '>' + bt(p, L.i === n - 1 ? '⭐' : '▶', L.i === n - 1 ? 'Done ✓' : 'Next ▶') + '</button></div>';
+    '<div class="navrow"><button class="ibtn big-ibtn" aria-label="Back" data-a="lessonback"' + (L.i === 0 ? ' disabled' : '') + '>' + icon('back', 24) + '</button><button id="lessonnext" class="' + (kid ? 'bigicon' : '') + '" data-a="lessonnext"' + (need ? ' disabled' : '') + '>' + (kid ? '<span class="icobtn">' + (L.i === n - 1 ? '⭐' : '▶') + '</span>' : (L.i === n - 1 ? 'Done' : 'Next') + ' ' + icon(L.i === n - 1 ? 'check' : 'arrow')) + '</button></div>';
   show(h);
   document.querySelectorAll<HTMLElement>('#vis .kbwrap').forEach(k => bindKeys(k));
   const fb = document.getElementById('fb') as HTMLElement;

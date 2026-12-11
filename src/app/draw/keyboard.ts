@@ -16,7 +16,7 @@ export interface KbOpts {
   /** Finger-number badges: note -> { t: text, c: colour }. */
   badges?: Record<number, { t: number | string; c: string }>;
   /** Draw the guide hand over the keys: one finger on each of five keys. */
-  hand?: { hand: Hand; fingerNotes: number[] };
+  hand?: { hand: Hand; fingerNotes: number[]; neutral?: boolean };
 }
 
 export function colorOf(m: number): string | null { return COLORS[E.pcName(m)] || null; }
@@ -29,7 +29,7 @@ export function keyboardHTML(lo: number, hi: number, p: Profile, opts: KbOpts = 
   const letters = p.reading !== 'fluent' || !!opts.labels;
   for (let m = lo; m <= hi; m++) if (E.isWhite(m)) whites.push(m);
   const kw = 40;
-  const H = isKid(p) ? 190 : 150;
+  const H = isKid(p) ? 200 : 160;
   const lit = opts.light || [];
   dropHand();
   const extra = opts.hand ? HAND_EXTRA : 0;
@@ -37,14 +37,14 @@ export function keyboardHTML(lo: number, hi: number, p: Profile, opts: KbOpts = 
 
   whites.forEach((n, i) => {
     pos[n] = i * kw;
-    s += '<rect class="k-w' + (lit.indexOf(n) >= 0 ? ' k-target' : '') + '" data-note="' + n + '" x="' + (i * kw) + '" y="0" width="' + kw + '" height="' + H + '"/>';
+    s += '<rect class="k-w' + (lit.indexOf(n) >= 0 ? ' k-target' : '') + '" data-note="' + n + '" x="' + (i * kw) + '" y="0" width="' + kw + '" height="' + H + '" rx="6"/>';
     (opts.zones || []).forEach(z => {
       if (n >= z.lo && n <= z.hi) s += '<rect x="' + (i * kw + 1) + '" y="' + (H * 0.62) + '" width="' + (kw - 2) + '" height="' + (H * 0.38 - 1) + '" fill="' + z.color + '" opacity=".35" style="pointer-events:none"/>';
     });
     const col = colorOf(n);
-    if (colored && col) s += '<rect x="' + (i * kw + 2) + '" y="' + (H - 34) + '" width="' + (kw - 4) + '" height="30" rx="5" fill="' + col + '" style="pointer-events:none"/>';
-    if (letters) s += '<text x="' + (i * kw + kw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (colored && col ? '#222' : '#666') + '" style="pointer-events:none">' + E.pcName(n) + '</text>';
-    else if (E.pcName(n) === 'C') s += '<text x="' + (i * kw + kw / 2) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#666" style="pointer-events:none">C</text>';
+    const cx = i * kw + kw / 2, cy = H - 22;
+    if (colored && col) s += '<circle cx="' + cx + '" cy="' + cy + '" r="14" fill="' + col + '" stroke="#1B1F3B" stroke-width="2" style="pointer-events:none"/>';
+    if (letters || E.pcName(n) === 'C') s += '<text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#1B1F3B" style="pointer-events:none">' + E.pcName(n) + '</text>';
   });
 
   for (let m = lo; m <= hi; m++) {
@@ -62,7 +62,7 @@ export function keyboardHTML(lo: number, hi: number, p: Profile, opts: KbOpts = 
     const b = badges[note];
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + b.c + '" stroke="#222" stroke-width="1.5" style="pointer-events:none"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#111" style="pointer-events:none">' + b.t + '</text>';
   });
-  if (opts.hand && pos[opts.hand.fingerNotes[0]] != null) s += handLayer(opts.hand.hand, opts.hand.fingerNotes, pos[opts.hand.fingerNotes[0]], kw, H);
+  if (opts.hand && pos[opts.hand.fingerNotes[0]] != null) s += handLayer(opts.hand.hand, opts.hand.fingerNotes, pos[opts.hand.fingerNotes[0]], kw, H, !!opts.hand.neutral);
   return s + '</svg>';
 }
 

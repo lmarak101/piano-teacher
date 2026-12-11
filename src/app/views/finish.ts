@@ -27,7 +27,7 @@ export function finishExercise(q: number, msg: string): void {
   save();
   const s3 = E.stars(q), starStr = '★★★'.slice(0, s3) + '☆☆☆'.slice(0, 3 - s3);
   fb.className = 'feedback ' + (q >= 0.6 ? 'ok' : 'bad');
-  fb.innerHTML = (kid ? '' : esc(msg || '')) + '<div class="stars' + (kid ? ' party' : '') + '" style="color:#ffd93d">' + starStr + '</div>' +
+  fb.innerHTML = (kid ? '' : esc(msg || '')) + '<div class="stars' + (kid ? ' party' : '') + '" >' + starStr + '</div>' +
     (newSticker ? '<div class="newsticker">' + (kid ? '' : '🎉 New sticker: ') + sk.sticker + (kid ? '' : ' ' + esc(sk.title) + '!') + '</div>' : '');
   (document.getElementById('ctl') as HTMLElement).innerHTML =
     '<button class="big' + (kid ? ' bigicon' : '') + '" data-a="next">' + bt(p, lastOne ? '⭐' : '▶', lastOne ? 'Finish' : 'Next ▶') + '</button>' +

@@ -28,7 +28,7 @@ const BEND: Record<number, number> = { 2: -9, 3: -1, 4: 7, 5: 12 };
 export const HAND_BOX = { x: 20, w: 350, tipY: 416, bottom: 880 };
 
 /** Markup for one hand in design coordinates. `pressed` is the finger number that is down (1-5). */
-export function handMarkup(hand: Hand, pressed: number | null): string {
+export function handMarkup(hand: Hand, pressed: number | null, neutral = false): string {
   const dn = (n: number): number => (pressed === n ? 8 : 0);
   const shapes: string[] = [];
   let det = '';
@@ -52,7 +52,7 @@ export function handMarkup(hand: Hand, pressed: number | null): string {
   det += '<ellipse cx="' + (t1[0] - 2) + '" cy="' + (t1[1] - 8) + '" rx="12" ry="16" transform="rotate(-24 ' + t1[0] + ' ' + t1[1] + ')" fill="' + NAIL + '" stroke="' + INK + '" stroke-width="1.8" opacity=".75"/>';
   shapes.push('M126,614 L270,604 L312,646 C306,706 294,764 280,806 L280,1100 L146,1100 L146,806 C128,790 108,760 108,728 L120,700 Z');
   const g = shapes.map(d => d.charAt(0) === 'M' ? '<path d="' + d + '"/>' : d).join('');
-  const col = HAND_COLORS[hand];
+  const col = neutral ? '#C9CEE6' : HAND_COLORS[hand];
   const flip = hand === 'L';
   const sleeve = '<path d="M110,854 Q110,814 150,810 L274,810 Q316,814 316,854 L326,1000 L96,1000 Z" fill="' + col + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>';
   let s = '<g' + (flip ? ' transform="translate(390,0) scale(-1,1)"' : '') + '>' +
@@ -68,7 +68,7 @@ export function handMarkup(hand: Hand, pressed: number | null): string {
 }
 
 /* ---- placement on a keyboard and pressing ---- */
-interface Placed { hand: Hand; id: string; noteToFinger: Record<number, number>; timer: number | undefined }
+interface Placed { hand: Hand; neutral: boolean; id: string; noteToFinger: Record<number, number>; timer: number | undefined }
 let placed: Placed | null = null;
 let uid = 0;
 
@@ -79,18 +79,18 @@ export const HAND_EXTRA = 110;
  * SVG fragment for the hand, to sit inside a keyboard svg.
  * `leftX` is the x of the white key that carries the first finger note, `kw` the key width, `H` the key height.
  */
-export function handLayer(hand: Hand, fingerNotes: number[], leftX: number, kw: number, H: number): string {
+export function handLayer(hand: Hand, fingerNotes: number[], leftX: number, kw: number, H: number, neutral = false): string {
   const order = hand === 'R' ? [1, 2, 3, 4, 5] : [5, 4, 3, 2, 1];
   const noteToFinger: Record<number, number> = {};
   fingerNotes.forEach((n, i) => { noteToFinger[n] = order[i]; });
   const id = 'gh' + (++uid);
-  placed = { hand, id, noteToFinger, timer: undefined };
+  placed = { hand, neutral, id, noteToFinger, timer: undefined };
   const s = kw / 70;
   const tx = leftX - HAND_BOX.x * s, ty = H * 0.5 - HAND_BOX.tipY * s;
   const fadeId = id + 'f';
-  return '<defs><linearGradient id="' + fadeId + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
+  return '<defs><linearGradient id="' + fadeId + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>' +
     '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-50" y="0" width="2000" height="' + (H + HAND_EXTRA) + '"><rect x="-50" y="0" width="2000" height="' + (H + HAND_EXTRA) + '" fill="url(#' + fadeId + ')"/></mask></defs>' +
-    '<g mask="url(#' + id + 'm)" style="pointer-events:none"><g id="' + id + '" transform="translate(' + tx.toFixed(2) + ',' + ty.toFixed(2) + ') scale(' + s.toFixed(4) + ')">' + handMarkup(hand, null) + '</g></g>';
+    '<g mask="url(#' + id + 'm)" style="pointer-events:none"><g id="' + id + '" transform="translate(' + tx.toFixed(2) + ',' + ty.toFixed(2) + ') scale(' + s.toFixed(4) + ')">' + handMarkup(hand, null, neutral) + '</g></g>';
 }
 
 /** A key was played: dip the finger that belongs to it for `ms`. Safe to call when no hand is shown. */
@@ -100,11 +100,11 @@ export function handPress(note: number, ms = 170): void {
   const f = p.noteToFinger[note];
   const el = document.getElementById(p.id);
   if (!f || !el) return;
-  el.innerHTML = handMarkup(p.hand, f);
+  el.innerHTML = handMarkup(p.hand, f, p.neutral);
   if (p.timer) clearTimeout(p.timer);
   p.timer = window.setTimeout(() => {
     const e2 = document.getElementById(p.id);
-    if (e2) e2.innerHTML = handMarkup(p.hand, null);
+    if (e2) e2.innerHTML = handMarkup(p.hand, null, p.neutral);
   }, ms);
 }
 

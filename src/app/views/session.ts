@@ -1,7 +1,7 @@
 import * as C from '../../content/index.js';
 import * as E from '../../core/index.js';
 import { audio, playSpec } from '../audio.js';
-import { bt } from '../draw/guide.js';
+import { bear, bt } from '../draw/guide.js';
 import { Input } from '../input.js';
 import { cue, focusWords, say } from '../speech.js';
 import { cfgFor, ctxOf, isKid, me, run, save, skillTitle, states } from '../state.js';
@@ -120,9 +120,9 @@ export function endSession(): void {
     const stars = totalStars(), seen: Record<string, number> = {};
     sess.results.forEach(r => { seen[r.skillId] = 1; });
     h = kid
-      ? '<div class="card center"><div class="topico" style="font-size:80px">🐥🎉</div><div class="stars party" style="color:#ffd93d;font-size:40px">' + stars + ' ⭐</div><div class="stickers" style="justify-content:center">' +
+      ? '<div class="center" style="margin-top:16px">' + bear(120) + '</div><div class="card center"><div class="party">🎉</div><div class="stars party" style="font-size:40px">' + stars + ' ★</div><div class="stickers" style="justify-content:center">' +
         sess.newly.map(n => '<div class="sticker">' + n.split(' ')[0] + '</div>').join('') + '</div><p style="font-size:30px">👋 😊</p></div>'
-      : '<div class="card center"><h1>' + (sess.kind === 'theory' ? 'Learn session complete' : 'Play session complete') + '</h1><div class="stars" style="color:#ffd93d">' + stars + ' ⭐</div>' +
+      : '<div class="center" style="margin-top:16px">' + bear(110) + '</div><div class="card center"><h1>Great playing, ' + esc(p.name) + '!</h1><p class="mut" style="margin:0">' + (sess.kind === 'theory' ? 'You finished a Learn session' : 'You finished a Play session') + '</p><div class="stars" style="margin:10px 0">' + '★'.repeat(Math.min(3, Math.max(1, Math.round(avg * 3)))) + '</div><div class="mut">' + stars + ' stars earned</div>' +
         '<p class="mut">' + sess.results.length + ' questions · about ' + Math.max(1, Math.round(secs / 60)) + ' min</p>' +
         (sess.newly.length ? '<p>🎉 New stickers: <b>' + sess.newly.map(esc).join(', ') + '</b></p>' : '') +
         '<p class="mut small">Practised: ' + Object.keys(seen).map(skillTitle).map(esc).join(' · ') + '</p>' +
