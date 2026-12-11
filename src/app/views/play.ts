@@ -3,7 +3,6 @@ import * as E from '../../core/index.js';
 import type { Hand } from '../../core/index.js';
 import { audio, click, playSpec, tone } from '../audio.js';
 import { bindKeys, clearHint, colorOf, kbRange, keyboardHTML, lightKey } from '../draw/keyboard.js';
-import { handsHTML } from '../draw/hands.js';
 import { guide, bt } from '../draw/guide.js';
 import { blocksHTML } from '../draw/vis.js';
 import { staffHTML } from '../draw/staff.js';
@@ -30,10 +29,9 @@ export function renderSetup(): void {
   const p = me(), cur = curr(), sess = sessn(), s = cur.ex.setup!, kid = isKid(p), lo = s.fingerNotes[0] - (s.fingerNotes[0] % 12);
   let h = frame(handTag(s.hand) + (kid ? '' : '<h2 style="margin-top:4px">' + esc(s.title) + '</h2>') +
     (kid ? guide(s.kid) : '<p class="prompt" style="font-size:17px;font-weight:600">' + esc(s.text) + '</p>') +
-    '<div class="lessonvis">' + handsHTML(s.hand, { keys: true, letter: true }) + '</div>' +
     (kid ? '<p class="center" style="font-size:28px">👀⬇️🤚</p>' : '<p class="mut small center">Look down at your own hand. This is how it should look from above.</p>') +
     '<div id="fb" class="feedback"></div><div class="row"><button class="ghost" data-a="setupskip">' + bt(p, '⏭', 'Skip') + '</button></div>');
-  h += '<div class="kbwrap" id="kb">' + keyboardHTML(lo, lo + 12, p, { badges: badgesFor(s.hand, s.fingerNotes) }) + '</div>';
+  h += '<div class="kbwrap" id="kb">' + keyboardHTML(lo, lo + 12, p, { hand: { hand: s.hand, fingerNotes: s.fingerNotes } }) + '</div>';
   show(h);
   bindKeys(document.getElementById('kb'));
   Input.handler = note => {
@@ -63,9 +61,9 @@ function hintWanted(): boolean {
 
 export function renderNotes(): void {
   const p = me(), cur = curr(), ex = cur.ex, rg = kbRange(ex, p), st = states(p)[cur.skill.id];
-  const badges = (ex.hand && ex.setup && (isKid(p) || st.attempts < 4 || cur.misses >= 2)) ? badgesFor(ex.hand, ex.setup.fingerNotes) : {};
+  const showHand = !!(ex.hand && ex.setup && (isKid(p) || st.attempts < 4 || cur.misses >= 2));
   let h = frame(promptHTML(ex) + '<div id="vis"></div><div id="fb" class="feedback"></div><div id="ctl"></div>');
-  h += '<div class="kbwrap" id="kb">' + keyboardHTML(rg[0], rg[1], p, { badges }) + '</div>';
+  h += '<div class="kbwrap" id="kb">' + keyboardHTML(rg[0], rg[1], p, showHand ? { hand: { hand: ex.hand!, fingerNotes: ex.setup!.fingerNotes } } : {}) + '</div>';
   show(h);
   bindKeys(document.getElementById('kb'));
   cur.matcher = E.createMatcher(ex);

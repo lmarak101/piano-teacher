@@ -1,9 +1,10 @@
 import * as E from '../../core/index.js';
 import { COLORS } from '../../content/index.js';
-import type { Exercise, Profile } from '../../core/index.js';
+import type { Exercise, Hand, Profile } from '../../core/index.js';
 import { tone } from '../audio.js';
 import { emit } from '../input.js';
 import { isKid } from '../state.js';
+import { HAND_EXTRA, dropHand, handLayer, handPress } from './guidehand.js';
 
 export interface KbOpts {
   /** Keys outlined as the thing to press. */
@@ -14,6 +15,8 @@ export interface KbOpts {
   labels?: boolean;
   /** Finger-number badges: note -> { t: text, c: colour }. */
   badges?: Record<number, { t: number | string; c: string }>;
+  /** Draw the guide hand over the keys: one finger on each of five keys. */
+  hand?: { hand: Hand; fingerNotes: number[] };
 }
 
 export function colorOf(m: number): string | null { return COLORS[E.pcName(m)] || null; }
@@ -28,7 +31,9 @@ export function keyboardHTML(lo: number, hi: number, p: Profile, opts: KbOpts = 
   const kw = 40;
   const H = isKid(p) ? 190 : 150;
   const lit = opts.light || [];
-  let s = '<svg viewBox="0 0 ' + (whites.length * kw) + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">';
+  dropHand();
+  const extra = opts.hand ? HAND_EXTRA : 0;
+  let s = '<svg viewBox="0 0 ' + (whites.length * kw) + ' ' + (H + extra) + '" xmlns="http://www.w3.org/2000/svg">';
 
   whites.forEach((n, i) => {
     pos[n] = i * kw;
@@ -57,6 +62,7 @@ export function keyboardHTML(lo: number, hi: number, p: Profile, opts: KbOpts = 
     const b = badges[note];
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="13" fill="' + b.c + '" stroke="#222" stroke-width="1.5" style="pointer-events:none"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#111" style="pointer-events:none">' + b.t + '</text>';
   });
+  if (opts.hand && pos[opts.hand.fingerNotes[0]] != null) s += handLayer(opts.hand.hand, opts.hand.fingerNotes, pos[opts.hand.fingerNotes[0]], kw, H);
   return s + '</svg>';
 }
 
@@ -76,7 +82,7 @@ export function kbRange(ex: Exercise, p: Profile): [number, number] {
 type KeyEl = SVGRectElement & { _f?: HTMLElement | null };
 
 function placeFinger(root: HTMLElement, el: KeyEl): void {
-  if (el._f) return;
+  if (el._f || root.querySelector('svg g[id^="gh"]')) return; // the guide hand already shows where to press
   const rr = root.getBoundingClientRect();
   const kr = el.getBoundingClientRect();
   if (!kr.width) return;
@@ -95,7 +101,7 @@ export function lightKey(root: HTMLElement, note: number, cls: string, ms?: numb
   const r = root.querySelector<KeyEl>('rect[data-note="' + note + '"]');
   if (!r) return;
   r.classList.add(cls);
-  if (cls === 'k-target') placeFinger(root, r);
+  if (cls === 'k-target') { placeFinger(root, r); if (ms) handPress(note, ms); }
   if (ms) setTimeout(() => { r.classList.remove(cls); dropFinger(r); }, ms);
 }
 

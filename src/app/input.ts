@@ -1,4 +1,5 @@
 import { armNudge } from './timers.js';
+import { handPress } from './draw/guidehand.js';
 import { $ } from './util.js';
 
 /** Where played notes come from: a MIDI keyboard or the on-screen keys. */
@@ -11,6 +12,7 @@ export const Input: { handler: ((note: number, t: number) => void) | null; state
 /** A note was played. `t` is a high-resolution timestamp used for rhythm scoring. */
 export function emit(note: number, t?: number): void {
   armNudge();
+  handPress(note);
   if (Input.handler) Input.handler(note, t || performance.now());
 }
 
