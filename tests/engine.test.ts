@@ -321,7 +321,7 @@ t('clips: every listed file exists and no two clips share a line', () => {
 });
 
 t('clips: lesson clips still match the kid text in the lessons', () => {
-  // Praise, try-again, cue and goodbye lines live in app/speech.ts and app/views; every other clip must match lesson content.
+  // Praise, try-again, cue, goodbye and app_ lines live in app/speech.ts and app/views; every other clip must match lesson content.
   const kidTexts = new Set<string>();
   C.SKILLS.forEach(s => {
     (s.lesson || []).forEach(st => kidTexts.add(E.clipKey(st.kid)));
@@ -329,9 +329,10 @@ t('clips: lesson clips still match the kid text in the lessons', () => {
       const ex: any = C.makeExercise(s, lvl, rng(seed * 99991 + 12345));
       if (ex.kid) kidTexts.add(E.clipKey(ex.kid));
       if (ex.setup && ex.setup.kid) kidTexts.add(E.clipKey(ex.setup.kid));
+      (ex.options || []).forEach((o: any) => kidTexts.add(E.clipKey(o.text)));
     }
   });
-  const fromApp = /^(praise_|tryagain_|cue_|goodbye)/;
+  const fromApp = /^(praise_|tryagain_|cue_|goodbye|app_)/;
   const stale = clipList.filter(c => !fromApp.test(c.file) && ![c.text].concat(c.alt || []).some(x => kidTexts.has(E.clipKey(x)))).map(c => c.file);
   assert.deepStrictEqual(stale, [], 'these clips no longer match any lesson text: ' + stale.join(', '));
 });

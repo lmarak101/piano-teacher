@@ -121,5 +121,665 @@
  {
   "file": "th_up_down.mp3",
   "text": "Listen! Going right makes the sound go up, like climbing stairs. Going left makes the sound go down, like sliding down."
+ },
+ {
+  "file": "app_01.mp3",
+  "text": "Perfect! Your hand is in the right place! Yay!"
+ },
+ {
+  "file": "app_02.mp3",
+  "text": "Press the key under your THUMB! Thumb is number ONE!"
+ },
+ {
+  "file": "app_03.mp3",
+  "text": "Press the key under your LITTLE finger! Little finger is number FIVE!"
+ },
+ {
+  "file": "app_04.mp3",
+  "text": "Now it is YOUR turn! Your turn! Your turn!"
+ },
+ {
+  "file": "app_05.mp3",
+  "text": "That's a tricky one. Let's listen together."
+ },
+ {
+  "file": "app_06.mp3",
+  "text": "Good! One more!"
+ },
+ {
+  "file": "app_07.mp3",
+  "text": "Good try! You are learning! Let us keep going!"
+ },
+ {
+  "file": "app_08.mp3",
+  "text": "You got a new sticker! Yay! Great job! You did it!"
+ },
+ {
+  "file": "app_09.mp3",
+  "text": "You got a new sticker! Wow! Super! You are a star!"
+ },
+ {
+  "file": "app_10.mp3",
+  "text": "You got a new sticker! Hooray! Well done! Great playing!"
+ },
+ {
+  "file": "app_11.mp3",
+  "text": "You got a new sticker! Amazing! You did it, you did it!"
+ },
+ {
+  "file": "app_12.mp3",
+  "text": "You got a new sticker! Good try! You are learning! Let us keep going!"
+ },
+ {
+  "file": "th1_01.mp3",
+  "text": "Look! The black keys sit in little groups. First a group of TWO. Then a group of THREE."
+ },
+ {
+  "file": "th1_02.mp3",
+  "text": "The black keys make the same pattern again and again. Two, then three. Two, then three. A big piano has 88 keys!"
+ },
+ {
+  "file": "th2_01.mp3",
+  "text": "Sit up TALL, like a tree. Tall and straight! Now put your feet FLAT on the floor."
+ },
+ {
+  "file": "th2_02.mp3",
+  "text": "Make your arms FLOPPY like noodles. Noodle arms are soft and loose. Now make your WRISTS soft too!"
+ },
+ {
+  "file": "th2_03.mp3",
+  "text": "Pretend you are holding a tiny BUBBLE. Hold it gently. Your fingers are curvy, because they are holding a bubble!"
+ },
+ {
+  "file": "th2_04.mp3",
+  "text": "Press the keys with your FINGERTIPS. The tip of your finger touches the key. Your thumb sits on its side."
+ },
+ {
+  "file": "th2_05.mp3",
+  "text": "Do your hands feel tight? Then SHAKE them out, like drying them after washing. Playing should never hurt!"
+ },
+ {
+  "file": "th3_01.mp3",
+  "text": "You have a RIGHT hand and a LEFT hand. Your right hand is on the right side of your body. Can you wave your right hand?"
+ },
+ {
+  "file": "th3_02.mp3",
+  "text": "Here is a trick! Put a sticker on your RIGHT hand. R is for Right. In this game, ORANGE is your right hand, and BLUE is your left hand."
+ },
+ {
+  "file": "th3_03.mp3",
+  "text": "Each finger has a NUMBER. Your thumb is number 1. Then 2, 3, 4. Your pinky is number 5. Wiggle each finger as you say its number!"
+ },
+ {
+  "file": "th3_04.mp3",
+  "text": "Your RIGHT hand plays the high keys, the orange ones. Your LEFT hand plays the low keys, the blue ones. Can you tap an orange key? Now a blue key!"
+ },
+ {
+  "file": "th4_01.mp3",
+  "text": "Two black keys, then three black keys. These groups are our MAP. The map helps us find every note!"
+ },
+ {
+  "file": "th4_02.mp3",
+  "text": "Every key has a LETTER name. A, B, C, D, E, F, G. After G, we start again at A."
+ },
+ {
+  "file": "th4_03.mp3",
+  "text": "Let us find *C*! The C key sits just left of the TWO black keys. Can you tap a C?"
+ },
+ {
+  "file": "th4_04.mp3",
+  "text": "Now let us find *D*! The D key sits in the MIDDLE of the two black keys. Can you tap a D?"
+ },
+ {
+  "file": "th4_05.mp3",
+  "text": "Now let us find *F*! The F key sits just left of the THREE black keys. Can you tap an F?"
+ },
+ {
+  "file": "th5_01.mp3",
+  "text": "Music has a BEAT, like a heartbeat. The beat is steady. Tap a key along with the beat!"
+ },
+ {
+  "file": "th5_02.mp3",
+  "text": "Let us COUNT the beats together. One, two, three, four. Count with me!"
+ },
+ {
+  "file": "th5_03.mp3",
+  "text": "A METRONOME is a ticking helper. It ticks to keep the beat steady, so you do not have to."
+ },
+ {
+  "file": "th5_04.mp3",
+  "text": "Listen! First the ticks are SLOW. Then the ticks are FAST. Can you hear the difference?"
+ },
+ {
+  "file": "th6_01.mp3",
+  "text": "Some sounds are SHORT and quick. Some sounds are LONG and slow. Listen for short and long!"
+ },
+ {
+  "file": "th6_02.mp3",
+  "text": "Listen! A SHORT sound is quick. It lasts just one beat."
+ },
+ {
+  "file": "th6_03.mp3",
+  "text": "A LONG sound lasts two beats. Count with me: one, two. It is longer than a short sound!"
+ },
+ {
+  "file": "th6_04.mp3",
+  "text": "A VERY LONG sound lasts four beats. Count with me: one, two, three, four. It is the longest sound!"
+ },
+ {
+  "file": "th6_05.mp3",
+  "text": "Now listen to all three. First a short sound, then a long sound, then a very long sound. Count along!"
+ },
+ {
+  "file": "th7_01.mp3",
+  "text": "Music is written on FIVE lines. The notes sit on the lines, or in the spaces between the lines."
+ },
+ {
+  "file": "th7_02.mp3",
+  "text": "Listen! A note up HIGH on the lines is a high sound. A note down LOW is a low sound."
+ },
+ {
+  "file": "th7_03.mp3",
+  "text": "This is the TREBLE clef. It is for high notes. High notes are played by your right hand."
+ },
+ {
+  "file": "th7_04.mp3",
+  "text": "This is the BASS clef. It is for low notes. Low notes are played by your left hand."
+ },
+ {
+  "file": "th7_05.mp3",
+  "text": "This is MIDDLE C. It sits just below the lines, on its own little line. Can you tap Middle C?"
+ },
+ {
+  "file": "b1_01.mp3",
+  "text": "This is your LEFT hand. Put your little finger on the low red key. Then one finger on each key. Now press the key under your little finger!"
+ },
+ {
+  "file": "th1_03.mp3",
+  "text": "Keys on the right sound…"
+ },
+ {
+  "file": "th1_04.mp3",
+  "text": "Tap a white key!"
+ },
+ {
+  "file": "th1_05.mp3",
+  "text": "Tap a HIGH key! High keys are on the right."
+ },
+ {
+  "file": "th1_06.mp3",
+  "text": "Tap a LOW key! Low keys are on the left."
+ },
+ {
+  "file": "th1_07.mp3",
+  "text": "Keys on the left sound…"
+ },
+ {
+  "file": "th1_08.mp3",
+  "text": "Tap a black key!"
+ },
+ {
+  "file": "th1_09.mp3",
+  "text": "Listen. Which one is HIGHER?"
+ },
+ {
+  "file": "th1_10.mp3",
+  "text": "Listen. Which one is LOWER?"
+ },
+ {
+  "file": "th2_06.mp3",
+  "text": "Your hands feel tight. What do you do?"
+ },
+ {
+  "file": "th2_07.mp3",
+  "text": "How should your wrists feel?"
+ },
+ {
+  "file": "th2_08.mp3",
+  "text": "Where do your feet go?"
+ },
+ {
+  "file": "th2_09.mp3",
+  "text": "How should your fingers look?"
+ },
+ {
+  "file": "th2_10.mp3",
+  "text": "Which part of your finger presses the key?"
+ },
+ {
+  "file": "th3_05.mp3",
+  "text": "Which hand plays the LOW keys, the ones on the left?"
+ },
+ {
+  "file": "th3_06.mp3",
+  "text": "Which hand plays the HIGH keys, the ones on the right?"
+ },
+ {
+  "file": "th3_07.mp3",
+  "text": "What number is the ring?"
+ },
+ {
+  "file": "th3_08.mp3",
+  "text": "Which finger is number 2?"
+ },
+ {
+  "file": "th3_09.mp3",
+  "text": "What number is the pinky?"
+ },
+ {
+  "file": "th3_10.mp3",
+  "text": "Which finger is number 3?"
+ },
+ {
+  "file": "th3_11.mp3",
+  "text": "What number is the thumb?"
+ },
+ {
+  "file": "th3_12.mp3",
+  "text": "Which finger is number 4?"
+ },
+ {
+  "file": "th3_13.mp3",
+  "text": "What number is the middle?"
+ },
+ {
+  "file": "th3_14.mp3",
+  "text": "Which finger is number 5?"
+ },
+ {
+  "file": "th3_15.mp3",
+  "text": "What number is the pointer?"
+ },
+ {
+  "file": "th3_16.mp3",
+  "text": "Which finger is number 1?"
+ },
+ {
+  "file": "th3_17.mp3",
+  "text": "Look at this hand. Is it the LEFT hand or the RIGHT hand?"
+ },
+ {
+  "file": "th3_18.mp3",
+  "text": "Which hand is BLUE? Is it the left hand or the right hand?"
+ },
+ {
+  "file": "th3_19.mp3",
+  "text": "Which hand is ORANGE? Is it the left hand or the right hand?"
+ },
+ {
+  "file": "th4_06.mp3",
+  "text": "Tap the key called *F*. Where is the F key? Tap it!"
+ },
+ {
+  "file": "th4_07.mp3",
+  "text": "Tap the key called *C*. Where is the C key? Tap it!"
+ },
+ {
+  "file": "th4_08.mp3",
+  "text": "Tap the key called *E*. Where is the E key? Tap it!"
+ },
+ {
+  "file": "th4_09.mp3",
+  "text": "What letter comes after G?"
+ },
+ {
+  "file": "th4_10.mp3",
+  "text": "Tap the key called *G*. Where is the G key? Tap it!"
+ },
+ {
+  "file": "th4_11.mp3",
+  "text": "Tap the key called *D*. Where is the D key? Tap it!"
+ },
+ {
+  "file": "th4_12.mp3",
+  "text": "Tap the key called *A*. Where is the A key? Tap it!"
+ },
+ {
+  "file": "th4_13.mp3",
+  "text": "Tap the key called *B*. Where is the B key? Tap it!"
+ },
+ {
+  "file": "f3_01.mp3",
+  "text": "Play the key called *E*. Can you find the E key and press it?"
+ },
+ {
+  "file": "f3_02.mp3",
+  "text": "Play the key called *D*. Can you find the D key and press it?"
+ },
+ {
+  "file": "f3_03.mp3",
+  "text": "Play the key called *C*. Can you find the C key and press it?"
+ },
+ {
+  "file": "f3_04.mp3",
+  "text": "Play the key called *F*. Can you find the F key and press it?"
+ },
+ {
+  "file": "f3_05.mp3",
+  "text": "Play the key called *G*. Can you find the G key and press it?"
+ },
+ {
+  "file": "f3_06.mp3",
+  "text": "Play the key called *A*. Can you find the A key and press it?"
+ },
+ {
+  "file": "f3_07.mp3",
+  "text": "Play the key called *B*. Can you find the B key and press it?"
+ },
+ {
+  "file": "th5_05.mp3",
+  "text": "The tempo is how…"
+ },
+ {
+  "file": "th5_06.mp3",
+  "text": "Count: 1 2 3 4. How many beats?"
+ },
+ {
+  "file": "th5_07.mp3",
+  "text": "What does a metronome do?"
+ },
+ {
+  "file": "th5_08.mp3",
+  "text": "Listen. Which beat is FASTER?"
+ },
+ {
+  "file": "f5_01.mp3",
+  "text": "Now it is your turn! Tap a key every time you hear a CLICK."
+ },
+ {
+  "file": "th6_06.mp3",
+  "text": "Which one is LONG?"
+ },
+ {
+  "file": "th6_07.mp3",
+  "text": "How many beats is a VERY LONG sound?"
+ },
+ {
+  "file": "th6_08.mp3",
+  "text": "How many beats is a SHORT sound?"
+ },
+ {
+  "file": "th6_09.mp3",
+  "text": "How many beats is a LONG sound?"
+ },
+ {
+  "file": "th6_10.mp3",
+  "text": "Which one is VERY LONG?"
+ },
+ {
+  "file": "th6_11.mp3",
+  "text": "Which one is SHORT?"
+ },
+ {
+  "file": "th6_12.mp3",
+  "text": "Listen. Which blocks do you hear?"
+ },
+ {
+  "file": "th6_13.mp3",
+  "text": "What is the 1-beat note called?"
+ },
+ {
+  "file": "th6_14.mp3",
+  "text": "What is the 4-beat note called?"
+ },
+ {
+  "file": "f6_01.mp3",
+  "text": "Tap the blocks to hear them. The small block is a short sound. The big blocks are longer sounds."
+ },
+ {
+  "file": "th7_06.mp3",
+  "text": "A note higher on the staff sounds…"
+ },
+ {
+  "file": "th7_07.mp3",
+  "text": "Which clef is for the LEFT hand?"
+ },
+ {
+  "file": "th7_08.mp3",
+  "text": "Which clef is for the RIGHT hand?"
+ },
+ {
+  "file": "th7_09.mp3",
+  "text": "Which key is it? Tap it!"
+ },
+ {
+  "file": "b1_02.mp3",
+  "text": "Left hand! Pinky, then ring finger."
+ },
+ {
+  "file": "b1_03.mp3",
+  "text": "Left hand! 5, 4, 3."
+ },
+ {
+  "file": "b1_04.mp3",
+  "text": "Left hand! All five fingers."
+ },
+ {
+  "file": "b1_05.mp3",
+  "text": "Left hand! Come back down."
+ },
+ {
+  "file": "b1_06.mp3",
+  "text": "Left hand! Up, then down."
+ },
+ {
+  "file": "b2_01.mp3",
+  "text": "Play the start of the song!"
+ },
+ {
+  "file": "b2_02.mp3",
+  "text": "Play the song!"
+ },
+ {
+  "file": "b4_01.mp3",
+  "text": "Look at the note. Play it!"
+ },
+ {
+  "file": "th1_11.mp3",
+  "text": "high sounds"
+ },
+ {
+  "file": "th1_12.mp3",
+  "text": "low sounds"
+ },
+ {
+  "file": "th1_13.mp3",
+  "text": "First sound"
+ },
+ {
+  "file": "th1_14.mp3",
+  "text": "Second sound"
+ },
+ {
+  "file": "th2_11.mp3",
+  "text": "Ignore it"
+ },
+ {
+  "file": "th2_12.mp3",
+  "text": "Stop and shake them out"
+ },
+ {
+  "file": "th2_13.mp3",
+  "text": "Play even harder"
+ },
+ {
+  "file": "th2_14.mp3",
+  "text": "Pressed down hard"
+ },
+ {
+  "file": "th2_15.mp3",
+  "text": "Tight and stiff"
+ },
+ {
+  "file": "th2_16.mp3",
+  "text": "Loose and relaxed"
+ },
+ {
+  "file": "th2_17.mp3",
+  "text": "Flat on the floor"
+ },
+ {
+  "file": "th2_18.mp3",
+  "text": "Hanging in the air"
+ },
+ {
+  "file": "th2_19.mp3",
+  "text": "Crossed under the chair"
+ },
+ {
+  "file": "th2_20.mp3",
+  "text": "Flat, like pancakes"
+ },
+ {
+  "file": "th2_21.mp3",
+  "text": "Stiff and straight, like sticks"
+ },
+ {
+  "file": "th2_22.mp3",
+  "text": "Curved, like holding a bubble"
+ },
+ {
+  "file": "th2_23.mp3",
+  "text": "The fingertip"
+ },
+ {
+  "file": "th2_24.mp3",
+  "text": "The knuckle"
+ },
+ {
+  "file": "th2_25.mp3",
+  "text": "The whole flat finger"
+ },
+ {
+  "file": "th3_20.mp3",
+  "text": "Left hand"
+ },
+ {
+  "file": "th3_21.mp3",
+  "text": "Right hand"
+ },
+ {
+  "file": "th3_22.mp3",
+  "text": "5"
+ },
+ {
+  "file": "th3_23.mp3",
+  "text": "1"
+ },
+ {
+  "file": "th3_24.mp3",
+  "text": "4"
+ },
+ {
+  "file": "th3_25.mp3",
+  "text": "Pointer"
+ },
+ {
+  "file": "th3_26.mp3",
+  "text": "Pinky"
+ },
+ {
+  "file": "th3_27.mp3",
+  "text": "Middle"
+ },
+ {
+  "file": "th3_28.mp3",
+  "text": "2"
+ },
+ {
+  "file": "th3_29.mp3",
+  "text": "Ring"
+ },
+ {
+  "file": "th3_30.mp3",
+  "text": "3"
+ },
+ {
+  "file": "th3_31.mp3",
+  "text": "Thumb"
+ },
+ {
+  "file": "th4_14.mp3",
+  "text": "H"
+ },
+ {
+  "file": "th4_15.mp3",
+  "text": "B"
+ },
+ {
+  "file": "th4_16.mp3",
+  "text": "A"
+ },
+ {
+  "file": "th5_09.mp3",
+  "text": "how high the notes are"
+ },
+ {
+  "file": "th5_10.mp3",
+  "text": "how fast or slow the beat is"
+ },
+ {
+  "file": "th5_11.mp3",
+  "text": "how loud the music is"
+ },
+ {
+  "file": "th5_12.mp3",
+  "text": "Ticks a steady beat"
+ },
+ {
+  "file": "th5_13.mp3",
+  "text": "Plays the melody for you"
+ },
+ {
+  "file": "th5_14.mp3",
+  "text": "Makes the piano louder"
+ },
+ {
+  "file": "th5_15.mp3",
+  "text": "Beat A"
+ },
+ {
+  "file": "th5_16.mp3",
+  "text": "Beat B"
+ },
+ {
+  "file": "th6_15.mp3",
+  "text": "2 beats"
+ },
+ {
+  "file": "th6_16.mp3",
+  "text": "1 beat"
+ },
+ {
+  "file": "th6_17.mp3",
+  "text": "4 beats"
+ },
+ {
+  "file": "th6_18.mp3",
+  "text": "A whole note"
+ },
+ {
+  "file": "th6_19.mp3",
+  "text": "A quarter note"
+ },
+ {
+  "file": "th6_20.mp3",
+  "text": "A half note"
+ },
+ {
+  "file": "th7_10.mp3",
+  "text": "higher"
+ },
+ {
+  "file": "th7_11.mp3",
+  "text": "lower"
+ },
+ {
+  "file": "th7_12.mp3",
+  "text": "Treble clef"
+ },
+ {
+  "file": "th7_13.mp3",
+  "text": "Bass clef"
  }
 ]
