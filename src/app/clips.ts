@@ -42,3 +42,27 @@ export function playClip(text: string, onFail?: () => void): boolean {
     return true;
   } catch { return false; }
 }
+
+/**
+ * Plays several clips one after another (a cue followed by key words, say).
+ * Returns false without playing anything unless every piece has a clip, so the caller can fall back to the browser voice.
+ */
+export function playClips(texts: string[], onFail?: () => void): boolean {
+  stopClips();
+  if (!index || !texts.length) return false;
+  const files = texts.map(t => index!.get(clipKey(t)));
+  if (files.some(f => !f)) return false;
+  let i = 0;
+  const next = (): void => {
+    if (i >= files.length) { current = null; return; }
+    try {
+      const a = new Audio('clips/' + files[i++]);
+      current = a;
+      a.addEventListener('ended', () => { if (current === a) next(); });
+      a.addEventListener('error', () => { if (current === a) { current = null; if (onFail) onFail(); } });
+      void a.play().catch(() => { if (current === a) { current = null; if (onFail) onFail(); } });
+    } catch { current = null; if (onFail) onFail(); }
+  };
+  next();
+  return true;
+}

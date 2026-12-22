@@ -1,6 +1,6 @@
 import { isKid, prof } from './state.js';
 import { pickRandom } from './util.js';
-import { playClip } from './clips.js';
+import { playClip, playClips } from './clips.js';
 import type { Profile } from '../core/index.js';
 
 export const PRAISE = ['Yay! Great job! You did it!', 'Wow! Super! You are a star!', 'Hooray! Well done! Great playing!', 'Amazing! You did it, you did it!'];
@@ -81,4 +81,15 @@ function speak(text: string, p: Profile): void {
       else utter(t, 0.82, 1.25);
     });
   } catch { /* speech not available */ }
+}
+
+/** Short cue plus the key words ("Your turn!" then "C"). Uses clips for every piece, else the browser voice. */
+export function sayCue(words: string[]): void {
+  const p = prof();
+  if (!p || !p.voice) return;
+  const c = cue();
+  const full = c + ' ' + words.map(w => '*' + w + '*').join(' ');
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch {}
+  if (isKid(p) && playClips([c, ...words], () => speak(full, p))) return;
+  speak(full, p);
 }

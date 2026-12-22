@@ -781,5 +781,85 @@
  {
   "file": "th7_13.mp3",
   "text": "Bass clef"
+ },
+ {
+  "file": "app_13.mp3",
+  "text": "Hello! Let's LEARN! Learn something new!"
+ },
+ {
+  "file": "app_14.mp3",
+  "text": "Hello! Let's PLAY! Play the piano!"
+ },
+ {
+  "file": "focus_01.mp3",
+  "text": "HIGH"
+ },
+ {
+  "file": "focus_02.mp3",
+  "text": "LOW"
+ },
+ {
+  "file": "focus_03.mp3",
+  "text": "LEFT"
+ },
+ {
+  "file": "focus_04.mp3",
+  "text": "RIGHT"
+ },
+ {
+  "file": "focus_05.mp3",
+  "text": "BLUE"
+ },
+ {
+  "file": "focus_06.mp3",
+  "text": "ORANGE"
+ },
+ {
+  "file": "focus_07.mp3",
+  "text": "F"
+ },
+ {
+  "file": "focus_08.mp3",
+  "text": "C"
+ },
+ {
+  "file": "focus_09.mp3",
+  "text": "E"
+ },
+ {
+  "file": "focus_10.mp3",
+  "text": "G"
+ },
+ {
+  "file": "focus_11.mp3",
+  "text": "D"
+ },
+ {
+  "file": "focus_12.mp3",
+  "text": "TWO"
+ },
+ {
+  "file": "focus_13.mp3",
+  "text": "THREE"
+ },
+ {
+  "file": "focus_14.mp3",
+  "text": "FASTER"
+ },
+ {
+  "file": "focus_15.mp3",
+  "text": "CLICK"
+ },
+ {
+  "file": "focus_16.mp3",
+  "text": "LONG"
+ },
+ {
+  "file": "focus_17.mp3",
+  "text": "VERY LONG"
+ },
+ {
+  "file": "focus_18.mp3",
+  "text": "SHORT"
  }
 ]

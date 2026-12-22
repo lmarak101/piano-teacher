@@ -3,7 +3,7 @@ import * as E from '../../core/index.js';
 import { audio, playSpec } from '../audio.js';
 import { bear, bt } from '../draw/guide.js';
 import { Input } from '../input.js';
-import { cue, focusWords, say } from '../speech.js';
+import { focusWords, say, sayCue } from '../speech.js';
 import { cfgFor, ctxOf, isKid, me, run, save, skillTitle, states } from '../state.js';
 import type { Current } from '../state.js';
 import { armNudge, clearTimers } from '../timers.js';
@@ -75,7 +75,7 @@ export function renderExercise(): void {
   if (ex.type === 'rhythm') renderRhythm(); else renderNotes();
   if (p.voice) {
     // The full instruction is spoken once per skill per session; after that a short cue and the key words.
-    if (kid && sess.spoken[cur.skill.id]) say(cue() + ' ' + focusWords(ex.kid).map(w => '*' + w + '*').join(' '));
+    if (kid && sess.spoken[cur.skill.id]) sayCue(focusWords(ex.kid));
     else say(kid ? ex.kid : ex.prompt);
   }
   sess.spoken[cur.skill.id] = true;

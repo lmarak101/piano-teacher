@@ -63,7 +63,7 @@ export function viewHome(): void {
   if (kid) {
     h += guide(rec === 'theory' ? "Let's LEARN! Learn something new!" : "Let's PLAY! Play the piano!");
     if (p.voice) setTimeout(() => {
-      if (document.querySelector('.kindbtn')) say(rec === 'theory' ? 'Hello ' + p.name + "! Let's LEARN! Learn something new!" : 'Hello ' + p.name + "! Let's PLAY! Play the piano!");
+      if (document.querySelector('.kindbtn')) say(rec === 'theory' ? "Hello! Let's LEARN! Learn something new!" : "Hello! Let's PLAY! Play the piano!");
     }, 400);
   } else if (!allDone) {
     h += '<section class="nextup"><div class="nu-text"><div class="eyebrow light">Next up</div><div class="nu-title">' + esc(nextTitle(p, rec)) + '</div></div><span class="nu-bear">' + bear(64) + '</span>' +
