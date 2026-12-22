@@ -1,0 +1,125 @@
+[
+ {
+  "file": "praise_1.mp3",
+  "text": "Yay! Great job! You did it!"
+ },
+ {
+  "file": "praise_2.mp3",
+  "text": "Wow! Super! You are a star!"
+ },
+ {
+  "file": "praise_3.mp3",
+  "text": "Hooray! Well done! Great playing!"
+ },
+ {
+  "file": "praise_4.mp3",
+  "text": "Amazing! You did it, you did it!"
+ },
+ {
+  "file": "tryagain_1.mp3",
+  "text": "Oops! That is okay. Try again. You can do it!"
+ },
+ {
+  "file": "tryagain_2.mp3",
+  "text": "Almost! Have another go. You can do it!"
+ },
+ {
+  "file": "tryagain_3.mp3",
+  "text": "Nice try! One more time. You can do it!"
+ },
+ {
+  "file": "tryagain_4.mp3",
+  "text": "Not that one, but you are close. Try again!"
+ },
+ {
+  "file": "cue_1.mp3",
+  "text": "Your turn!"
+ },
+ {
+  "file": "cue_2.mp3",
+  "text": "Ready? Here we go!"
+ },
+ {
+  "file": "cue_3.mp3",
+  "text": "Let us try another one!"
+ },
+ {
+  "file": "cue_4.mp3",
+  "text": "Off you go!"
+ },
+ {
+  "file": "goodbye.mp3",
+  "text": "Hooray! You are all done for today! Great job! See you tomorrow! Bye bye!"
+ },
+ {
+  "file": "f1_find_C.mp3",
+  "text": "Find C! The C key is just left of the two black keys. Can you press a C?"
+ },
+ {
+  "file": "f2_clue_C.mp3",
+  "text": "Find the key called C! The C key is just left of the two black keys. Can you press it?"
+ },
+ {
+  "file": "f2_clue_D.mp3",
+  "text": "Find the key called D! The D key is in the middle of the two black keys. Can you press it?"
+ },
+ {
+  "file": "f2_clue_E.mp3",
+  "text": "Find the key called E! The E key is just right of the two black keys. Can you press it?"
+ },
+ {
+  "file": "f2_clue_F.mp3",
+  "text": "Find the key called F! The F key is just left of the three black keys. Can you press it?"
+ },
+ {
+  "file": "f2_clue_G.mp3",
+  "text": "Find the key called G! The G key is in the middle of the three black keys. Can you press it?"
+ },
+ {
+  "file": "f2_clue_A.mp3",
+  "text": "Find the key called A! The A key is in the middle of the three black keys, on the right. Can you press it?"
+ },
+ {
+  "file": "f2_clue_B.mp3",
+  "text": "Find the key called B! The B key is just right of the three black keys. Can you press it?"
+ },
+ {
+  "file": "f4_right_hand_setup.mp3",
+  "text": "This is your right hand. Put your thumb on the red key. Then put one finger on each key. Now press the key under your thumb!"
+ },
+ {
+  "file": "f4_level_1.mp3",
+  "text": "Right hand! Thumb, then pointer."
+ },
+ {
+  "file": "f4_level_2.mp3",
+  "text": "Right hand! One, two, three.",
+  "alt": [
+   "Right hand! 1, 2, 3."
+  ]
+ },
+ {
+  "file": "f4_level_3.mp3",
+  "text": "Right hand! All five fingers."
+ },
+ {
+  "file": "f4_level_4.mp3",
+  "text": "Right hand! Come back down."
+ },
+ {
+  "file": "f4_level_5.mp3",
+  "text": "Right hand! Up, then down."
+ },
+ {
+  "file": "th_white_black.mp3",
+  "text": "This is a piano! A piano has white keys and black keys. Can you press a white key? Now press a black key!"
+ },
+ {
+  "file": "th_low_high.mp3",
+  "text": "The keys on the left make low sounds, like a big bear. The keys on the right make high sounds, like a little bird. Can you press a low key? Now press a high key!"
+ },
+ {
+  "file": "th_up_down.mp3",
+  "text": "Listen! Going right makes the sound go up, like climbing stairs. Going left makes the sound go down, like sliding down."
+ }
+]

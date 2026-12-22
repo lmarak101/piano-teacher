@@ -5,3 +5,4 @@ export * from './timing.js';
 export * from './mastery.js';
 export * from './scheduler.js';
 export * from './quiz.js';
+export * from './clips.js';

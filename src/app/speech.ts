@@ -1,5 +1,7 @@
 import { isKid, prof } from './state.js';
 import { pickRandom } from './util.js';
+import { playClip } from './clips.js';
+import type { Profile } from '../core/index.js';
 
 export const PRAISE = ['Yay! Great job! You did it!', 'Wow! Super! You are a star!', 'Hooray! Well done! Great playing!', 'Amazing! You did it, you did it!'];
 export const TRYAGAIN = ['Oops! That is okay. Try again. You can do it!', 'Almost! Have another go. You can do it!', 'Nice try! One more time. You can do it!', 'Not that one, but you are close. Try again!'];
@@ -61,9 +63,16 @@ function utter(text: string, rate: number, pitch: number): void {
  */
 export function say(text: string | undefined | null, force = false): void {
   const p = prof();
-  if (!p || (!p.voice && !force) || !text || !('speechSynthesis' in window)) return;
+  if (!p || (!p.voice && !force) || !text) return;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch { /* speech not available */ }
+  // Kids hear the recorded voice when a clip exists for this exact line; otherwise the browser voice.
+  if (isKid(p) && playClip(text, () => speak(text, p))) return;
+  speak(text, p);
+}
+
+function speak(text: string, p: Profile): void {
+  if (!('speechSynthesis' in window)) return;
   try {
-    speechSynthesis.cancel();
     if (!isKid(p)) { utter(plain(text), 1, 1); return; }
     parseFocus(text).forEach(x => {
       const t = x.t.trim();

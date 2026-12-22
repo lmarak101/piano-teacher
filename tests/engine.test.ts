@@ -2,6 +2,7 @@ import { test as t } from 'node:test';
 import assert from 'node:assert/strict';
 import * as E from '../src/core/index.js';
 import * as C from '../src/content/index.js';
+import { readFileSync, existsSync } from 'node:fs';
 function rng(seed: number): () => number { let s = seed; return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; }
 
 t('note names and staff positions', () => {
@@ -297,3 +298,40 @@ t('whole curriculum can be completed by simulated learners of every age, alterna
   });
 });
 
+
+// ---- recorded voice clips ----
+const clipList: E.ClipEntry[] = JSON.parse(readFileSync('public/clips/manifest.json', 'utf8'));
+
+t('clips: text is matched ignoring case, asterisks and punctuation', () => {
+  assert.strictEqual(E.clipKey('Find *C*! The C key is just left of the TWO black keys.'), 'find c the c key is just left of the two black keys');
+  assert.strictEqual(E.clipKey('Right hand! 1, 2, 3.'), 'right hand 1 2 3');
+  const idx = E.buildClipIndex([{ file: 'a.mp3', text: 'Hello there!', alt: ['Hi there.'] }]);
+  assert.strictEqual(idx.get(E.clipKey('HELLO *there*')), 'a.mp3');
+  assert.strictEqual(idx.get(E.clipKey('hi there')), 'a.mp3');
+  assert.strictEqual(idx.get(E.clipKey('something else')), undefined);
+});
+
+t('clips: every listed file exists and no two clips share a line', () => {
+  assert.ok(clipList.length >= 30);
+  const keys = new Set<string>();
+  clipList.forEach(c => {
+    assert.ok(existsSync('public/clips/' + c.file), 'missing file ' + c.file);
+    [c.text].concat(c.alt || []).forEach(x => { const k = E.clipKey(x); assert.ok(!keys.has(k), 'duplicate clip text ' + x); keys.add(k); });
+  });
+});
+
+t('clips: lesson clips still match the kid text in the lessons', () => {
+  // Praise, try-again, cue and goodbye lines live in app/speech.ts and app/views; every other clip must match lesson content.
+  const kidTexts = new Set<string>();
+  C.SKILLS.forEach(s => {
+    (s.lesson || []).forEach(st => kidTexts.add(E.clipKey(st.kid)));
+    for (let lvl = 0; lvl <= s.maxLevel; lvl++) for (let seed = 1; seed <= 80; seed++) {
+      const ex: any = C.makeExercise(s, lvl, rng(seed * 99991 + 12345));
+      if (ex.kid) kidTexts.add(E.clipKey(ex.kid));
+      if (ex.setup && ex.setup.kid) kidTexts.add(E.clipKey(ex.setup.kid));
+    }
+  });
+  const fromApp = /^(praise_|tryagain_|cue_|goodbye)/;
+  const stale = clipList.filter(c => !fromApp.test(c.file) && ![c.text].concat(c.alt || []).some(x => kidTexts.has(E.clipKey(x)))).map(c => c.file);
+  assert.deepStrictEqual(stale, [], 'these clips no longer match any lesson text: ' + stale.join(', '));
+});

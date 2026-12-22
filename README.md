@@ -26,6 +26,10 @@ Live: https://lmarak101.github.io/piano-teacher/ (after GitHub Pages is switched
 
 Zero runtime dependencies; TypeScript is the only dev dependency. Progress is stored in the browser (`localStorage`).
 
+## Voice clips
+
+Kid mode (ages 4-7, or "can't read yet") plays recorded voice clips from `public/clips/` when a spoken line matches one in `public/clips/manifest.json`; every other line still uses the browser voice. A line matches when its text is the same ignoring case, `*` marks and punctuation, so ALL-CAPS focus words and `*C*` still match. Each manifest entry has the clip `file`, the `text` it says and optional `alt` texts. A test fails if a lesson clip stops matching its lesson text, so rewording a lesson means regenerating its clip. The clips were made with Chatterbox (MIT licence) and are unreviewed; see the project's voice log for the settings.
+
 ## Roadmap
 
 Microphone input, Early Intermediate content, Android app (Capacitor wrapper), piano-teacher review of all lessons.
